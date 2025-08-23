@@ -7,7 +7,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { v4 as uuidv4 } from 'uuid';
 import Watermark from '../components/watermark';
 import { storeData, getData } from '../utils/storage';
-import { Flight } from '../types';
+import { Flight } from '../types/types';
 
 export default function AddFlight() {
   const [flights, setFlights] = useState<Flight[]>([]);
@@ -24,7 +24,12 @@ export default function AddFlight() {
 
   const handleImport = async () => {
     const result = await DocumentPicker.getDocumentAsync({
-      type: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv', 'application/json'],
+      type: [
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'application/vnd.ms-excel',
+        'text/csv',
+        'application/json',
+      ],
     });
     if (result.assets && result.assets[0]) {
       const file = result.assets[0];
@@ -51,7 +56,7 @@ export default function AddFlight() {
         setFlights(updatedFlights);
         await storeData('flights', updatedFlights);
         setImportSuccess(true);
-        setTimeout(() => setImportSuccess(false), 3000); // Hide tick after 3s
+        setTimeout(() => setImportSuccess(false), 3000);
       } catch (e) {
         console.error('Import error:', e);
       }
@@ -74,51 +79,52 @@ export default function AddFlight() {
         <Button mode="contained" onPress={handleImport} style={styles.button}>
           Import File (.xlsx, .csv, .json)
         </Button>
-        {importSuccess && <MaterialIcons name="check-circle" size={24} color="green" style={styles.tick} />}
-
+        {importSuccess && (
+          <MaterialIcons name="check-circle" size={24} color="green" style={styles.tick} />
+        )}
         <Card style={styles.card}>
           <Text variant="titleLarge">Potential New Customers</Text>
           <Text variant="bodyMedium">Add New Customer Flights</Text>
           <TextInput
             label="Airport"
             value={newFlight.airport || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, airport: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, airport: text })}
             style={styles.input}
           />
           <TextInput
             label="Airline"
             value={newFlight.airline || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, airline: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, airline: text })}
             style={styles.input}
           />
           <TextInput
             label="Departure Date (YYYY-MM-DD)"
             value={newFlight.departureDate || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, departureDate: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, departureDate: text })}
             style={styles.input}
           />
           <TextInput
             label="Departure Time (HH:mm)"
             value={newFlight.departureTime || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, departureTime: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, departureTime: text })}
             style={styles.input}
           />
           <TextInput
             label="Aircraft Type"
             value={newFlight.aircraftType || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, aircraftType: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, aircraftType: text })}
             style={styles.input}
           />
           <TextInput
             label="Terminal"
             value={newFlight.terminal || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, terminal: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, terminal: text })}
             style={styles.input}
           />
           <TextInput
             label="Flight Number"
             value={newFlight.flightNumber || ''}
-            onChangeText={(text) => setNewFlight({ ...newFlight, flightNumber: text })}
+            onChangeText={(text: string) => setNewFlight({ ...newFlight, flightNumber: text })}
             style={styles.input}
           />
           <Checkbox.Item
@@ -130,7 +136,11 @@ export default function AddFlight() {
             Add Flight
           </Button>
         </Card>
-        <Button mode="contained" onPress={() => alert('Visuals will refresh!')} style={styles.button}>
+        <Button
+          mode="contained"
+          onPress={() => alert('Visuals will refresh!')}
+          style={styles.button}
+        >
           Generate
         </Button>
       </View>
