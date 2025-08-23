@@ -1,20 +1,13 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { Tabs } from 'expo-router';  // If using Expo Router; otherwise use React Navigation
+import React from 'react';
+// Note: Expo now uses expo-router by default. If your init used it, proceed. Else, adjust to React Navigation.
 
-export default function App() {
+export default function Layout() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <Tabs>
+      <Tabs.Screen name="dashboard" options={{ title: 'Dashboard' }} />
+      <Tabs.Screen name="planning" options={{ title: 'Planning' }} />
+      <Tabs.Screen name="add-flight" options={{ title: 'Add Flight' }} />
+    </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
